@@ -72,16 +72,11 @@ public class Day3_2 {
     private static void getDiagonalSquares(Tuple<Integer, Integer> corner1, Tuple<Integer, Integer> corner2) {
         int width = corner1.getFirst() - corner2.getFirst();
         int height = corner1.getSecond() - corner2.getSecond();
-
-        if(corner1.getFirst() - height < 0 || corner2.getFirst() - height < 0) return;
-        if(corner1.getSecond() + width >= board[corner1.getFirst()].length || corner2.getSecond() + width >= board[corner2.getFirst()].length) return;
         
         Tuple<Integer, Integer> corner3 = new Tuple<Integer, Integer>(corner1.getFirst() - height, corner1.getSecond() + width);
         Tuple<Integer, Integer> corner4 = new Tuple<Integer, Integer>(corner2.getFirst() - height, corner2.getSecond() + width);
 
-        if(corner1.equals(corner3) || corner1.equals(corner4)) return;
-        if(corner2.equals(corner3) || corner2.equals(corner4)) return;
-
+        if(corner1.equals(corner3) || corner1.equals(corner4) || corner2.equals(corner3) || corner2.equals(corner4)) return;
         if(corner3.getFirst() < 0 || corner3.getSecond() < 0 || corner4.getFirst() < 0 || corner4.getSecond() < 0) return;
         if(corner3.getFirst() >= board.length || corner3.getSecond() >= board[corner3.getFirst()].length || corner4.getFirst() >= board.length|| corner4.getSecond() >= board[corner4.getFirst()].length) return;
 
